@@ -1,10 +1,9 @@
 # Progress Log
 
-## [2026-11-20]
-- Adicionados 3 novos projetos ao portfólio:
-  1. **Jardim Secreto • Beco do Café Artesanal** (Live: `https://cafeteria-theta-smoky.vercel.app/` | GitHub: `https://github.com/RaphaCalixto/Cafeteria`)
-  2. **Valença & Advogados — Family Office** (Live: `https://advocacia-sand-two.vercel.app/` | GitHub: `https://github.com/RaphaCalixto/Advocacia`)
-  3. **Cafeteria Portuguesa • Delta Cafés** (Live: `https://cafeteria-portuguesa.vercel.app/` | GitHub: `https://github.com/RaphaCalixto/Cafeteria-Portuguesa`)
-- Imagens salvas localmente em `vertical-glow-portfolio-main/public/projects/`.
-- Total de projetos no portfólio elevado para 24 projetos com design de precisão Developer Console e animações Framer Motion.
-- Build verificado com sucesso via `npm.cmd run build` em 8.45s sem erros.
+## [2026-11-26]
+- Adicionados 2 novos projetos ao portfólio:
+  1. **ARS NOVA — Galeria Aquarela de Arte & Inovação** (Live: `https://artes-theta.vercel.app/` | GitHub: `https://github.com/RaphaCalixto/Artes`)
+  2. **Dra. Helena Prado | Nutrição Clínica & Esportiva** (Live: `https://nutrii-ten.vercel.app/` | GitHub: `https://github.com/RaphaCalixto/nutrii`)
+- Imagens salvas localmente em `vertical-glow-portfolio-main/public/projects/ars-nova.jpg` e `helena-prado.jpg`.
+- Total de projetos no portfólio elevado para 26 projetos com design de precisão Developer Console e animações Framer Motion.
+- Build verificado com sucesso via `npm.cmd run build` em 8.34s sem erros.
