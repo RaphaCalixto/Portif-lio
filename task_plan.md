@@ -17,5 +17,5 @@ Integrar os 2 novos projetos ao portfólio no componente `PortfolioSection.tsx` 
 
 ### Phase 3: Verificação de Build e Deploy Git
 - [x] Executar `npm.cmd run build` em `vertical-glow-portfolio-main`.
-- [ ] Realizar git commit com autor `RaphaCalixto <NaoDrezzy@outlook.com>` e push para `origin master`.
-**Status:** in_progress
+- [x] Realizar git commit com autor `RaphaCalixto <NaoDrezzy@outlook.com>` e push para `origin master`.
+**Status:** complete
