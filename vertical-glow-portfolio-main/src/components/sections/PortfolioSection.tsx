@@ -133,7 +133,7 @@ const PortfolioSection = () => {
       slug: 'cinerapha-desktop',
       description: 'Plataforma desktop e streaming pessoal estilo Netflix para organização e reprodução de filmes, séries e animes direto do disco local, com escaneamento automático de pastas e player integrado.',
       image: '/projects/cinerapha.jpg',
-      categories: ['web', 'backend'],
+      categories: ['web', 'backend', 'mobile'],
       technologies: ['Electron', 'React', 'Node.js', 'Express', 'Tailwind CSS', 'Vite'],
       liveUrl: '',
       githubUrl: 'https://github.com/RaphaCalixto/CineRapha'
@@ -166,7 +166,7 @@ const PortfolioSection = () => {
       slug: 'nutriplan-pro-saas',
       description: 'Sistema completo de gestão nutricional e clínica para nutricionistas (SaaS). Conta com prontuário eletrônico de pacientes, montador inteligente de dietas com tabela TACO & API, agenda de consultas, tabela de alimentos e suporte a PWA.',
       image: '/projects/nutriplan-pro.png',
-      categories: ['web', 'backend'],
+      categories: ['web', 'backend', 'mobile'],
       technologies: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Vite', 'Lucide React'],
       liveUrl: 'https://pacientenutri.com.br/',
       githubUrl: 'https://github.com/RaphaCalixto/Nutricionista-Dashboard'
@@ -221,7 +221,7 @@ const PortfolioSection = () => {
       slug: 'payrot-fintech',
       description: 'Plataforma global de pagamentos e transferências internacionais sem fronteiras, com interface moderna e recursos de segurança.',
       image: '/projects/payrot.png',
-      categories: ['web', 'backend'],
+      categories: ['web'],
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Lucide React'],
       liveUrl: 'https://payrot-rho.vercel.app/',
       githubUrl: 'https://github.com/RaphaCalixto/PAYROT'
@@ -232,7 +232,7 @@ const PortfolioSection = () => {
       slug: 'nutri-lais-leal',
       description: 'Landing page premium para consultoria nutricional clínica e esportiva, com apresentação de metodologia, planos e agendamento.',
       image: '/projects/nutri.png',
-      categories: ['web'],
+      categories: ['web', 'mobile'],
       technologies: ['React', 'Tailwind CSS', 'Framer Motion', 'Lucide React'],
       liveUrl: 'https://nutri-lemon.vercel.app/',
       githubUrl: 'https://github.com/RaphaCalixto/Nutri'
@@ -287,7 +287,7 @@ const PortfolioSection = () => {
       slug: 'elle-et-lui',
       description: 'E-commerce de roupas masculinas com foco em moda, experiência do usuário e performance.',
       image: 'https://i.imgur.com/Ogsjwry.png',
-      categories: ['web', 'backend'],
+      categories: ['web', 'backend', 'mobile'],
       technologies: ['Wordpress', 'Vtex', 'JavaScript', 'CSS', 'PHP', 'Google Analytics'],
       liveUrl: 'https://www.elleetlui.com.br/',
       githubUrl: '#'
