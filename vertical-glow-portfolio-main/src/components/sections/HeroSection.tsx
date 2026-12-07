@@ -23,7 +23,7 @@ const HeroSection = () => {
   return (
     <section 
       id="home" 
-      className="min-h-screen flex items-center justify-center bg-zinc-950 text-white relative overflow-hidden pt-24 pb-16"
+      className="min-h-screen flex items-center justify-center bg-transparent text-white relative overflow-hidden pt-24 pb-16"
     >
       {/* Background Engineering Grid (Dot Matrix) */}
       <div 

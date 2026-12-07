@@ -339,7 +339,7 @@ const PortfolioSection = () => {
     : projects.filter(project => project.categories && project.categories.includes(activeFilter));
 
   return (
-    <section id="portfolio" className="py-24 bg-zinc-950 text-white relative border-t border-zinc-900">
+    <section id="portfolio" className="py-24 bg-transparent text-white relative border-t border-zinc-900/80">
       {/* Background Grid Pattern */}
       <div 
         className="absolute inset-0 opacity-15 pointer-events-none"
@@ -411,7 +411,7 @@ const PortfolioSection = () => {
                 transition={{ duration: 0.3 }}
                 key={project.id}
                 whileHover={{ y: -6 }}
-                className="group flex flex-col justify-between bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300"
+                className="group flex flex-col justify-between bg-zinc-900/80 backdrop-blur-md border border-zinc-800 hover:border-emerald-500/35 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300"
               >
                 <div>
                   {/* Terminal Header Bar */}

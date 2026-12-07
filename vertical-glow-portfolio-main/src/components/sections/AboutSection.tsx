@@ -275,7 +275,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="py-24 bg-zinc-950 text-white relative border-t border-zinc-900">
+    <section id="about" className="py-24 bg-transparent text-white relative border-t border-zinc-900/80">
       {/* Background Engineering Pattern */}
       <div 
         className="absolute inset-0 opacity-15 pointer-events-none"
@@ -432,49 +432,101 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* Tools & Stack Matrix */}
-        <div className="pt-8 border-t border-zinc-900">
-          <div className="text-center mb-12">
+        {/* Tools & Stack Matrix — Unified Animated Block */}
+        <div className="pt-8 border-t border-zinc-900/80">
+          <div className="text-center mb-10">
             <div className="inline-flex items-center gap-1.5 text-zinc-500 font-mono text-xs mb-2">
               <span className="text-emerald-400">$</span>
-              <span>cat /etc/developer/stack.json</span>
+              <span>cat /etc/developer/stack.json --stream</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-white">
               Stack & Ecossistema de Ferramentas
             </h3>
           </div>
 
-          <div className="space-y-10">
-            {skillCategories.map((category) => (
-              <div key={category.title} className="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
-                <div className="flex items-center justify-between mb-5 pb-3 border-b border-zinc-800/60">
-                  <h4 className="text-sm sm:text-base font-mono font-semibold text-zinc-300 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
-                    <span>{category.title}</span>
-                  </h4>
-                  <span className="font-mono text-[11px] text-zinc-500">
-                    [{category.items.length} pacotes]
-                  </span>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="rounded-2xl bg-zinc-900/60 border border-zinc-800/80 backdrop-blur-md overflow-hidden shadow-2xl"
+          >
+            {/* Unified Console Header */}
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-zinc-950/80 border-b border-zinc-800/80 font-mono text-xs">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block" />
                 </div>
+                <span className="text-zinc-400 text-[11px]">~/stack/ecosystem.lock</span>
+              </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                  {category.items.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="flex flex-col items-center justify-center p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800/80 hover:border-zinc-600 hover:bg-zinc-800 transition-all duration-200 cursor-default group"
-                    >
-                      <div className="mb-2 h-8 flex items-center justify-center">
-                        {renderSkillIcon(skill)}
-                      </div>
-                      <span className="font-mono text-[11px] text-zinc-400 group-hover:text-white text-center truncate max-w-full">
-                        {skill.name}
+              <div className="flex items-center gap-3 text-[11px]">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-zinc-500">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>hover para pausar</span>
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">
+                  [{skillCategories.reduce((acc, cat) => acc + cat.items.length, 0)} pacotes]
+                </span>
+              </div>
+            </div>
+
+            {/* Single-Row Continuous Marquee Tracks per Category */}
+            <div className="divide-y divide-zinc-800/60">
+              {skillCategories.map((category, catIdx) => {
+                const isReverse = catIdx % 2 === 1;
+                const duration = catIdx === 0 ? '34s' : catIdx === 1 ? '28s' : '46s';
+
+                return (
+                  <div
+                    key={category.title}
+                    className="stack-marquee-row py-5 transition-colors duration-300 hover:bg-zinc-900/50"
+                  >
+                    <div className="flex items-center justify-between px-5 mb-3.5">
+                      <h4 className="text-xs sm:text-sm font-mono font-semibold text-zinc-300 flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)] inline-block" />
+                        <span>{category.title}</span>
+                      </h4>
+                      <span className="font-mono text-[11px] text-zinc-500">
+                        [{category.items.length} pacotes]
                       </span>
                     </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+
+                    <div className="stack-marquee-mask overflow-hidden">
+                      <div
+                        className={isReverse ? 'stack-marquee-track-right' : 'stack-marquee-track-left'}
+                        style={{ ['--marquee-duration' as string]: duration }}
+                      >
+                        {[0, 1].map((dupIndex) => (
+                          <div
+                            key={dupIndex}
+                            aria-hidden={dupIndex === 1}
+                            className="flex items-stretch gap-3 pr-3 shrink-0"
+                          >
+                            {category.items.map((skill) => (
+                              <div
+                                key={`${dupIndex}-${skill.name}`}
+                                className="flex flex-col items-center justify-center min-w-[138px] sm:min-w-[148px] px-4 py-3.5 rounded-xl bg-zinc-950/75 border border-zinc-800/80 hover:border-emerald-500/45 hover:bg-zinc-800/90 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_rgba(16,185,129,0.28)] transition-[transform,border-color,background-color,box-shadow] duration-200 cursor-default group shrink-0"
+                              >
+                                <div className="mb-2 h-8 flex items-center justify-center">
+                                  {renderSkillIcon(skill)}
+                                </div>
+                                <span className="font-mono text-[11px] text-zinc-400 group-hover:text-emerald-200 text-center whitespace-nowrap transition-colors duration-200">
+                                  {skill.name}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
 
       </div>

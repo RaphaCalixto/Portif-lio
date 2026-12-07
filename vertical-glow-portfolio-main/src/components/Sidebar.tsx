@@ -14,8 +14,8 @@ const Sidebar = ({ activeSection, onSectionClick }: SidebarProps) => {
   const menuItems = [
     { id: 'home', label: 'Início', icon: Home },
     { id: 'about', label: 'Sobre', icon: User },
-    { id: 'services', label: 'Serviços', icon: Briefcase },
     { id: 'portfolio', label: 'Projetos', icon: FolderOpen },
+    { id: 'services', label: 'Serviços', icon: Briefcase },
     { id: 'contact', label: 'Contato', icon: Mail },
   ];
 

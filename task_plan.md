@@ -1,34 +1,37 @@
-# Task Plan - Adicionar Denguinho e Ajustar Categoria Dra. Laís Leal
+# Task Plan - Efeito Verde Trama, Stack Marquee Unificado e Reordenação de Serviços
 
 ## Objetivo
-1. **Adicionar novo projeto ao portfólio**:
-   - **Projeto**: `DENGUINHO | Bala baiana e doces artesanais`
-   - **Live URL**: `https://doceria-rho-liard.vercel.app/`
-   - **GitHub**: `https://github.com/RaphaCalixto/Doceria`
-   - **Preview Asset**: Salvo localmente em `vertical-glow-portfolio-main/public/projects/denguinho.png`.
-   - **Categoria**: `['web']`.
-   - **Tecnologias**: JavaScript ES6+, Matter.js (física 2D interativa), GSAP, ScrollTrigger, Lenis, CSS 3D Transforms, HTML5.
-2. **Ajustar Projeto Dra. Laís Leal**:
-   - Remover da categoria `mobile`, mantendo estritamente em `web` (`categories: ['web']`).
-3. **Validar Contagens dos Filtros**:
-   - `--all`: 29 projetos.
-   - `--web`: 29 projetos.
-   - `--fullstack`: 5 projetos (`CineRapha`, `NutriPlan Pro`, `Poupe Bem`, `Elle et Lui`, `Inovative Automação`).
-   - `--mobile`: 4 projetos (`CineRapha`, `NutriPlan Pro`, `Poupe Bem`, `Elle et Lui`).
+1. **Efeito Verde Interativo (estilo Trama — Rede Viva de Dados)**:
+   - Criar `TramaParticlesCanvas.tsx`: nuvem 3D de partículas verdes bioluminescentes (esmeralda + verde-limão `#b8f947` + núcleo quente) com morfogênese por scroll entre as seções e reação imediata ao ponteiro do mouse (parallax 3D + campo de força elástico que move/ilumina partículas e conecta filamentos verdes ao passar o mouse).
+   - Tornar os fundos das seções translúcidos/transparentes para o efeito verde brilhar atrás de todo o portfólio mantendo contraste e legibilidade nos cards.
+2. **Seção "Stack & Ecossistema de Ferramentas" em Bloco Único com Animação Contínua**:
+   - Unificar os 3 blocos/grids estáticos (que quebravam em 2, 2 e 3 linhas) em **um único bloco container** com faixas horizontais de 1 linha por categoria rolando automaticamente para o lado (marquee infinito alternando direções, pause on hover, fade lateral e 60fps via `translate3d`).
+3. **Mover Seção de Serviços para depois de Projetos**:
+   - Reordenar em `Index.tsx`: `Hero` → `About` → `Portfolio` → `Services` → `Contact`.
+   - Atualizar ordem no `Sidebar.tsx` e no scroll-spy do `Index.tsx`.
 4. **Build & Deploy**:
-   - Compilar via Vite (`npm run build`).
+   - Validar build via `npm.cmd run build`.
    - Commit com autor `RaphaCalixto <NaoDrezzy@outlook.com>` e push para `origin master`.
 
 ## Fases do Projeto
 
-### Phase 1: Download de Assets e Edição de PortfolioSection.tsx
-- [x] Baixar preview de `RaphaCalixto/Doceria` para `public/projects/denguinho.png` (294 KB).
-- [x] Inserir `DENGUINHO` como id: 1 na lista de projetos com categoria `web`.
-- [x] Atualizar `Nutri — Dra. Laís Leal` para `categories: ['web']` (removido de `mobile`).
-- [x] Renumerar ordenadamente todos os IDs de 1 a 29.
+### Phase 1: Efeito Verde Interativo (TramaParticlesCanvas) e CSS
+- [x] Criar `src/components/TramaParticlesCanvas.tsx`.
+- [x] Adicionar keyframes de marquee GPU-accelerated e máscaras no `src/index.css`.
 **Status:** complete
 
-### Phase 2: Verificação de Build e Deploy Git
-- [x] Executar `npm.cmd run build` em `vertical-glow-portfolio-main` (compilado com sucesso em 6.67s).
-- [x] Realizar git commit com autor `RaphaCalixto <NaoDrezzy@outlook.com>` e push para `origin master`.
+### Phase 2: Stack Unificado com Marquee em AboutSection.tsx
+- [x] Refatorar bloco "Stack & Ecossistema de Ferramentas" para 1 único container com 3 faixas de linha única animadas em marquee infinito.
+**Status:** complete
+
+### Phase 3: Reordenação de Seções e Integração Visual
+- [x] Mover `<ServicesSection />` para depois de `<PortfolioSection />` em `Index.tsx`.
+- [x] Integrar `<TramaParticlesCanvas />` no `Index.tsx` e ajustar transparência de fundo das seções.
+- [x] Atualizar ordem do menu em `Sidebar.tsx`.
+**Status:** complete
+
+### Phase 4: Verificação de Build e Deploy Git
+- [x] Executar `npx tsc --noEmit` e `npm.cmd run build` em `vertical-glow-portfolio-main` (compilado com sucesso em 6.68s).
+- [x] Atualizar `task_plan.md` e `progress.md`.
+- [x] Commit e push para `origin master`.
 **Status:** complete

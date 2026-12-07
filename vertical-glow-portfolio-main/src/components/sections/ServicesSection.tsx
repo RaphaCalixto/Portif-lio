@@ -48,7 +48,7 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section id="services" className="py-24 bg-zinc-950 text-white relative border-t border-zinc-900">
+    <section id="services" className="py-24 bg-transparent text-white relative border-t border-zinc-900/80">
       {/* Background Engineering Pattern */}
       <div 
         className="absolute inset-0 opacity-15 pointer-events-none"
@@ -82,7 +82,7 @@ const ServicesSection = () => {
             return (
               <div 
                 key={index}
-                className="group bg-zinc-900/70 border border-zinc-800 hover:border-zinc-700 rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl flex flex-col justify-between"
+                className="group bg-zinc-900/75 backdrop-blur-md border border-zinc-800 hover:border-emerald-500/35 rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl flex flex-col justify-between"
               >
                 <div>
                   {/* Top Bar with Code and Icon */}

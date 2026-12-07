@@ -69,7 +69,7 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="py-24 bg-zinc-950 text-white relative border-t border-zinc-900">
+    <section id="contact" className="py-24 bg-transparent text-white relative border-t border-zinc-900/80">
       {/* Background Engineering Pattern */}
       <div 
         className="absolute inset-0 opacity-15 pointer-events-none"

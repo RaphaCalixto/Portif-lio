@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from '../components/ThemeProvider';
 import Sidebar from '../components/Sidebar';
 import ScrollToTop from '../components/ScrollToTop';
+import TramaParticlesCanvas from '../components/TramaParticlesCanvas';
 import HeroSection from '../components/sections/HeroSection';
 import AboutSection from '../components/sections/AboutSection';
-import ServicesSection from '../components/sections/ServicesSection';
 import PortfolioSection from '../components/sections/PortfolioSection';
+import ServicesSection from '../components/sections/ServicesSection';
 import ContactSection from '../components/sections/ContactSection';
 
 const Index = () => {
@@ -13,7 +14,7 @@ const Index = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'services', 'portfolio', 'contact'];
+      const sections = ['home', 'about', 'portfolio', 'services', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -30,21 +31,24 @@ const Index = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-zinc-950 text-white selection:bg-emerald-500/30 selection:text-emerald-200 font-sans">
+      <div className="relative min-h-screen bg-[#050706] text-white selection:bg-emerald-500/30 selection:text-emerald-200 font-sans">
+        {/* Interactive Green Bioluminescent Particle Network (Trama-inspired) */}
+        <TramaParticlesCanvas />
+
         <Sidebar activeSection={activeSection} onSectionClick={setActiveSection} />
         <ScrollToTop />
         
-        <main>
+        <main className="relative z-10">
           <HeroSection />
           <AboutSection />
-          <ServicesSection />
           <PortfolioSection />
+          <ServicesSection />
           <ContactSection />
         </main>
       </div>
