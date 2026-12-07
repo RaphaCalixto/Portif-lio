@@ -1,19 +1,20 @@
 # Progress Log
 
-## [2026-12-07]
-- **Efeito Verde Interativo (inspirado em Trama — Rede Viva de Dados)**:
-  - Criado componente `vertical-glow-portfolio-main/src/components/TramaParticlesCanvas.tsx` com motor de partículas 3D em HTML5 Canvas 2D + sprites bioluminescentes pré-renderizados em offscreen canvas (esmeralda, verde-limão `#b8f947` e núcleo quente com additive blending).
-  - Morfogênese contínua sincronizada com o scroll através das 5 seções do portfólio (`home`, `about`, `portfolio`, `services`, `contact`).
-  - Interação direta com o ponteiro do mouse (`pointermove`): parallax 3D da cena + física elástica (repulsão/ondulação suave das partículas sob o cursor), intensificação de brilho verde e filamentos luminosos dinâmicos ligando partículas ativadas pelo mouse.
-  - Fundos das seções ajustados para `bg-transparent` sobre o canvas global fixo (`#050706`), mantendo `backdrop-blur-md` nos cards para legibilidade ideal.
-- **Stack & Ecossistema de Ferramentas Unificado e Animado**:
-  - Refatorado `AboutSection.tsx` para consolidar as 3 categorias (`Front-end Engineering`, `Back-end & Databases`, `DevOps, Security & Tools`) dentro de um único bloco console (`~/stack/ecosystem.lock`, `[35 pacotes]`).
-  - Eliminadas as quebras em 2 e 3 linhas: cada categoria agora ocupa exatamente 1 linha horizontal contínua com animação marquee infinita acelerada por GPU (`translate3d`), alternando direções (esquerda / direita / esquerda), fade suave nas bordas e pausa automática no hover.
-- **Reordenação de Seções**:
-  - Movido `ServicesSection` ("Serviços & Soluções Técnicas") para baixo, logo após `PortfolioSection` ("Projetos Selecionados") em `Index.tsx`.
-  - Atualizados `Sidebar.tsx` e o scroll-spy em `Index.tsx` para a nova ordem: `Início` → `Sobre` → `Projetos` → `Serviços` → `Contato`.
+## [2026-12-07] — Stack Drag & Fling + Site Lais Leal Nutricionista
+- **Faixas do Stack Arrastáveis com Inércia (`DraggableMarqueeRow.tsx`)**:
+  - Substituídos os keyframes CSS por motor físico 60/120fps via `requestAnimationFrame` + `translate3d` direto na ref (zero re-renders durante o gesto).
+  - Rastreamento 1:1 ao segurar e arrastar (`cursor-grab` / `cursor-grabbing`, `touch-action: pan-y`).
+  - Arremesso com momentum/inércia (`fling`): ao jogar a faixa para a esquerda ou direita, ela desliza com desaceleração suave mesmo com o mouse sobre a faixa, voltando ao auto-scroll contínuo assim que o mouse sai.
+  - Wrap modular infinito com 3 cópias e `ResizeObserver`, além de suporte a swipe horizontal em trackpad (`wheel`).
+- **Novo Projeto Adicionado ao Portfólio**:
+  - **Lais Leal Nutricionista | Emagrecimento, Atletas & Gestantes**
+  - Live: `https://nutrilaisleal.com.br/` | GitHub: `https://github.com/RaphaCalixto/nutri-lais-leal`
+  - Screenshot oficial salvo em `vertical-glow-portfolio-main/public/projects/nutri-lais-leal.png`.
+  - Total atualizado do catálogo: **30 projetos** (`--all: 30`, `--web: 30`, `--fullstack: 5`, `--mobile: 4`).
 - **Validação**:
-  - `npx tsc --noEmit` e `npm.cmd run build` concluídos com sucesso (exit code 0, build em 6.68s).
+  - `npx tsc --noEmit` e `npm.cmd run build` concluídos sem erros em 5.09s.
 
-## [2026-11-29]
-- Adicionado projeto **DENGUINHO | Bala baiana e doces artesanais** em `--web` e ajustada **Dra. Laís Leal** para `--web`.
+## [2026-12-07] — Efeito Verde Trama, Stack Unificado e Reordenação de Serviços
+- Criado `TramaParticlesCanvas.tsx` com partículas verdes interativas ao mouse e morfogênese por scroll.
+- Consolidado Stack em bloco único com faixas contínuas.
+- Movido `ServicesSection` para depois de `PortfolioSection` e atualizada a `Sidebar`.

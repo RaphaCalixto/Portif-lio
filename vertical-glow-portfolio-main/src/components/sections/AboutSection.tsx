@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import DraggableMarqueeRow from '../DraggableMarqueeRow';
 import {
   Code,
   Coffee,
@@ -83,7 +84,7 @@ const renderSkillIcon = (skill: SkillItem) => {
     const invertClass = DARK_INVERT_ICONS.has(skill.icon)
       ? 'invert brightness-0 contrast-200'
       : '';
-    return <img src={url} alt={skill.name} className={`w-7 h-7 object-contain group-hover:scale-110 transition-transform duration-200 ${invertClass}`} />;
+    return <img src={url} alt={skill.name} draggable={false} className={`w-7 h-7 object-contain pointer-events-none select-none group-hover:scale-110 transition-transform duration-200 ${invertClass}`} />;
   }
 
   return <span className="font-mono text-sm">{skill.icon}</span>;
@@ -465,7 +466,7 @@ const AboutSection = () => {
               <div className="flex items-center gap-3 text-[11px]">
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-zinc-500">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>hover para pausar</span>
+                  <span>hover pausa · arraste ou jogue p/ o lado</span>
                 </span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">
                   [{skillCategories.reduce((acc, cat) => acc + cat.items.length, 0)} pacotes]
@@ -473,16 +474,15 @@ const AboutSection = () => {
               </div>
             </div>
 
-            {/* Single-Row Continuous Marquee Tracks per Category */}
+            {/* Single-Row Continuous Interactive Draggable Marquee Tracks */}
             <div className="divide-y divide-zinc-800/60">
               {skillCategories.map((category, catIdx) => {
-                const isReverse = catIdx % 2 === 1;
-                const duration = catIdx === 0 ? '34s' : catIdx === 1 ? '28s' : '46s';
+                const speed = catIdx === 0 ? -48 : catIdx === 1 ? 44 : -52;
 
                 return (
                   <div
                     key={category.title}
-                    className="stack-marquee-row py-5 transition-colors duration-300 hover:bg-zinc-900/50"
+                    className="py-5 transition-colors duration-300 hover:bg-zinc-900/50"
                   >
                     <div className="flex items-center justify-between px-5 mb-3.5">
                       <h4 className="text-xs sm:text-sm font-mono font-semibold text-zinc-300 flex items-center gap-2">
@@ -494,34 +494,21 @@ const AboutSection = () => {
                       </span>
                     </div>
 
-                    <div className="stack-marquee-mask overflow-hidden">
-                      <div
-                        className={isReverse ? 'stack-marquee-track-right' : 'stack-marquee-track-left'}
-                        style={{ ['--marquee-duration' as string]: duration }}
-                      >
-                        {[0, 1].map((dupIndex) => (
-                          <div
-                            key={dupIndex}
-                            aria-hidden={dupIndex === 1}
-                            className="flex items-stretch gap-3 pr-3 shrink-0"
-                          >
-                            {category.items.map((skill) => (
-                              <div
-                                key={`${dupIndex}-${skill.name}`}
-                                className="flex flex-col items-center justify-center min-w-[138px] sm:min-w-[148px] px-4 py-3.5 rounded-xl bg-zinc-950/75 border border-zinc-800/80 hover:border-emerald-500/45 hover:bg-zinc-800/90 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_rgba(16,185,129,0.28)] transition-[transform,border-color,background-color,box-shadow] duration-200 cursor-default group shrink-0"
-                              >
-                                <div className="mb-2 h-8 flex items-center justify-center">
-                                  {renderSkillIcon(skill)}
-                                </div>
-                                <span className="font-mono text-[11px] text-zinc-400 group-hover:text-emerald-200 text-center whitespace-nowrap transition-colors duration-200">
-                                  {skill.name}
-                                </span>
-                              </div>
-                            ))}
+                    <DraggableMarqueeRow speed={speed}>
+                      {category.items.map((skill) => (
+                        <div
+                          key={skill.name}
+                          className="flex flex-col items-center justify-center min-w-[138px] sm:min-w-[148px] px-4 py-3.5 rounded-xl bg-zinc-950/75 border border-zinc-800/80 hover:border-emerald-500/45 hover:bg-zinc-800/90 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_rgba(16,185,129,0.28)] transition-[transform,border-color,background-color,box-shadow] duration-200 group shrink-0"
+                        >
+                          <div className="mb-2 h-8 flex items-center justify-center">
+                            {renderSkillIcon(skill)}
                           </div>
-                        ))}
-                      </div>
-                    </div>
+                          <span className="font-mono text-[11px] text-zinc-400 group-hover:text-emerald-200 text-center whitespace-nowrap transition-colors duration-200">
+                            {skill.name}
+                          </span>
+                        </div>
+                      ))}
+                    </DraggableMarqueeRow>
                   </div>
                 );
               })}

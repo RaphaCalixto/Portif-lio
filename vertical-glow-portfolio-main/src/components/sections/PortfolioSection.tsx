@@ -8,6 +8,17 @@ const PortfolioSection = () => {
   const projects = [
     {
       id: 1,
+      title: 'Lais Leal Nutricionista | Emagrecimento, Atletas & Gestantes',
+      slug: 'lais-leal-nutricionista',
+      description: 'Landing page institucional e de alta conversão para a nutricionista Dra. Laís Leal (CRN-3 71644), com identidade editorial botânica, scrollytelling horizontal em GSAP ScrollTrigger, triagem interativa por objetivo, avaliações reais do Google e SEO técnico com JSON-LD.',
+      image: '/projects/nutri-lais-leal.png',
+      categories: ['web'],
+      technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'GSAP', 'ScrollTrigger', 'Framer Motion'],
+      liveUrl: 'https://nutrilaisleal.com.br/',
+      githubUrl: 'https://github.com/RaphaCalixto/nutri-lais-leal'
+    },
+    {
+      id: 2,
       title: 'DENGUINHO | Bala baiana e doces artesanais',
       slug: 'denguinho-doceria',
       description: 'Landing page sensorial e interativa para doceria artesanal com simulação de física 2D em Matter.js (stickers interativos arrastáveis), transições cinematográficas no scroll com GSAP & ScrollTrigger, catálogo em caderno 3D e scroll suave com Lenis.',
@@ -18,7 +29,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Doceria'
     },
     {
-      id: 2,
+      id: 3,
       title: 'Trama — Rede Viva de Dados',
       slug: 'trama-rede-viva',
       description: 'Landing page interativa com motor 3D WebGL contínuo em Three.js e ShaderMaterial GLSL. Conta com nuvem de 4.200 partículas luminosas em morfogênese guiada por scroll, terreno topográfico, escudo orbital e globo neural interativo.',
@@ -29,7 +40,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Rede'
     },
     {
-      id: 3,
+      id: 4,
       title: 'Arbo · Vila Nova Conceição',
       slug: 'arbo-vila-nova',
       description: 'Aplicação imersiva 3D/2.5D de alto padrão para empreendimento residencial de luxo em São Paulo. Apresenta fachada interativa por pavimento com lajes iluminadas dinamicamente, zoom cinematográfico para plantas em corte e tour imersivo por cômodo.',
@@ -40,7 +51,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/apartamento'
     },
     {
-      id: 4,
+      id: 5,
       title: 'ARS NOVA — Galeria Aquarela de Arte & Inovação',
       slug: 'ars-nova',
       description: 'Galeria e exposição imersiva em aquarela ("69 Capítulos de Arte & Inovação"), com transição contínua de paletas, curadoria de linguagens visuais (3D, games, música, animes) e acervo dinâmico.',
@@ -51,7 +62,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Artes'
     },
     {
-      id: 5,
+      id: 6,
       title: 'Dra. Helena Prado | Nutrição Clínica & Esportiva',
       slug: 'dra-helena-prado',
       description: 'Landing page premium para consultoria de nutrição clínica, comportamental e esportiva, integrando leitura aprofundada de exames, gastronomia prática, bioimpedância e agendamento.',
@@ -62,7 +73,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/nutrii'
     },
     {
-      id: 6,
+      id: 7,
       title: 'Jardim Secreto • Beco do Café Artesanal',
       slug: 'jardim-secreto',
       description: 'Experiência web sensorial e imersiva para cafeteria artesanal ("O Beco Oculto"), com atmosfera intimista, iluminação dinâmica, narrativa visual envolvente e cardápio interativo.',
@@ -73,7 +84,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Cafeteria'
     },
     {
-      id: 7,
+      id: 8,
       title: 'Valença & Advogados — Family Office',
       slug: 'valenca-advogados',
       description: 'Plataforma jurídica de alta precisão para banca de advocacia estratégica e family office, com apresentação de contencioso de alto risco, estruturação societária e simulador de diagnóstico.',
@@ -84,7 +95,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Advocacia'
     },
     {
-      id: 8,
+      id: 9,
       title: 'Cafeteria Portuguesa • Delta Cafés',
       slug: 'cafeteria-portuguesa',
       description: 'Website imersivo para a tradicional marca portuguesa Delta Cafés, explorando a cultura do café, catálogo de produtos, soluções de negócio, sustentabilidade, jornal e quiz interativo.',
@@ -95,7 +106,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Cafeteria-Portuguesa'
     },
     {
-      id: 9,
+      id: 10,
       title: 'Fruity — Fruit Cider',
       slug: 'fruity-cider',
       description: 'Landing page interativa e dinâmica para marca de sidra de frutas artesanal (Green Pear), com animações fluidas, efeitos de scroll e apresentação visual imersiva do produto.',
@@ -106,7 +117,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Frutas-'
     },
     {
-      id: 10,
+      id: 11,
       title: 'Scarlette Radiance — wepink',
       slug: 'wepink-scarlette',
       description: 'Experiência web imersiva em scrollytelling de alta fidelidade para o perfume Scarlette Radiance da wepink, com sequência cinematográfica em canvas renderizada por scroll.',
@@ -117,7 +128,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Wepink'
     },
     {
-      id: 11,
+      id: 12,
       title: 'Neymar Jr · Seleção Brasileira',
       slug: 'neymar-jr',
       description: 'Website editorial e tributo interativo à carreira de Neymar Jr na Seleção Brasileira e no Santos FC, com estatísticas de jogos e gols, biografia, títulos e galeria visual.',
@@ -128,7 +139,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Neymar'
     },
     {
-      id: 12,
+      id: 13,
       title: 'AERO LUXURY — Aviação Executiva',
       slug: 'aero-luxury',
       description: 'Plataforma premium e cinematográfica para fretamento de jatos executivos e aviação privada de alta precisão, desenvolvida com animações avançadas em GSAP, ScrollTrigger e design de alto luxo.',
@@ -139,7 +150,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Avia-o'
     },
     {
-      id: 13,
+      id: 14,
       title: 'CineRapha',
       slug: 'cinerapha-desktop',
       description: 'Plataforma desktop e streaming pessoal estilo Netflix para organização e reprodução de filmes, séries e animes direto do disco local, com escaneamento automático de pastas e player integrado.',
@@ -150,7 +161,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/CineRapha'
     },
     {
-      id: 14,
+      id: 15,
       title: 'M TEC ELETRIC',
       slug: 'm-tec-eletric',
       description: 'Landing page de alta conversão para formação completa em Eletricista Predial, Residencial e Refrigeração, com apresentação de módulos, bônus, oferta promocional e suporte via WhatsApp.',
@@ -161,7 +172,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Vendedor-de-Curso'
     },
     {
-      id: 15,
+      id: 16,
       title: 'Psicóloga Vera Miranda',
       slug: 'psicologa-vera-miranda',
       description: 'Landing page profissional para psicoterapia clínica humanizada (online e presencial), com autoavaliação de sintomas, especialidades e agendamento via WhatsApp.',
@@ -172,7 +183,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Psicologa'
     },
     {
-      id: 16,
+      id: 17,
       title: 'NutriPlan Pro',
       slug: 'nutriplan-pro-saas',
       description: 'Sistema completo de gestão nutricional e clínica para nutricionistas (SaaS). Conta com prontuário eletrônico de pacientes, montador inteligente de dietas com tabela TACO & API, agenda de consultas, tabela de alimentos e suporte a PWA.',
@@ -183,7 +194,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Nutricionista-Dashboard'
     },
     {
-      id: 17,
+      id: 18,
       title: 'Clima Global 3D',
       slug: 'clima-global-3d',
       description: 'Dashboard interativo de clima mundial em tempo real com visualização 3D de globo terrestre, dados meteorológicos ao vivo e busca dinâmica.',
@@ -194,7 +205,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Clima-mundial-tempo-real'
     },
     {
-      id: 18,
+      id: 19,
       title: 'Miyazaki Hayao',
       slug: 'miyazaki-hayao',
       description: 'Experiência web imersiva dedicada à vida, trajetória e obras-primas de Hayao Miyazaki e do Studio Ghibli, com animações e galeria de arte.',
@@ -205,7 +216,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Miyazaki-Hayao'
     },
     {
-      id: 19,
+      id: 20,
       title: 'Beautiful',
       slug: 'beautiful-skincare',
       description: 'E-commerce e vitrine de cosméticos e skincare de luxo, com IA de tons, cards flutuantes interativos e animações de alta performance.',
@@ -216,7 +227,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Beautiful'
     },
     {
-      id: 20,
+      id: 21,
       title: 'NEXUS',
       slug: 'nexus-3d',
       description: 'Plataforma interativa futurista com transições fluidas entre seções e efeitos visuais 3D de alta fidelidade.',
@@ -227,7 +238,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/NEXUS'
     },
     {
-      id: 21,
+      id: 22,
       title: 'PAYROT',
       slug: 'payrot-fintech',
       description: 'Plataforma global de pagamentos e transferências internacionais sem fronteiras, com interface moderna e recursos de segurança.',
@@ -238,7 +249,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/PAYROT'
     },
     {
-      id: 22,
+      id: 23,
       title: 'Nutri — Dra. Laís Leal',
       slug: 'nutri-lais-leal',
       description: 'Landing page premium para consultoria nutricional clínica e esportiva, com apresentação de metodologia, planos e agendamento.',
@@ -249,7 +260,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Nutri'
     },
     {
-      id: 23,
+      id: 24,
       title: 'Advogada Brenda Pitner',
       slug: 'brenda-pitner-adv',
       description: 'Website profissional para advocacia especializada em Propriedade Intelectual, Registro de Marcas e Patentes no INPI.',
@@ -260,7 +271,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Advogada'
     },
     {
-      id: 24,
+      id: 25,
       title: 'Everest',
       slug: 'everest-climatizacao',
       description: 'Uma aplicação web intuitiva, projetada para ajudar os usuários a gerenciar tarefas e encontrar momentos de calma, combinando ferramentas de produtividade com recursos de relaxamento.',
@@ -271,7 +282,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Dashboard-Relaxamento'
     },
     {
-      id: 25,
+      id: 26,
       title: 'Poupe Bem',
       slug: 'poupe-bem',
       description: 'Sistema moderno para controle financeiro pessoal, permitindo o acompanhamento de receitas, despesas, metas e relatórios de forma simples e intuitiva.',
@@ -282,7 +293,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/poupe-bem'
     },
     {
-      id: 26,
+      id: 27,
       title: 'Inovative',
       slug: 'inovative-spa',
       description: 'Uma landing page elegante e responsiva para um SPA, desenvolvida para proporcionar uma experiência de usuário relaxante e informativa, com foco em design moderno e performance.',
@@ -293,7 +304,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/Glamourous-SPA'
     },
     {
-      id: 27,
+      id: 28,
       title: 'Elle et Lui',
       slug: 'elle-et-lui',
       description: 'E-commerce de roupas masculinas com foco em moda, experiência do usuário e performance.',
@@ -304,7 +315,7 @@ const PortfolioSection = () => {
       githubUrl: '#'
     },
     {
-      id: 28,
+      id: 29,
       title: 'Hotel Rio de Janeiro',
       slug: 'hotel-rio',
       description: 'Projeto de um hotel para o Rio de Janeiro com interface moderna e reservas online.',
@@ -315,7 +326,7 @@ const PortfolioSection = () => {
       githubUrl: 'https://github.com/RaphaCalixto/RiodeJaneiro'
     },
     {
-      id: 29,
+      id: 30,
       title: 'Inovative Automação',
       slug: 'inovative-automacao',
       description: 'Empresa especializada em manutenção de Estação de Recarga, Inversor de Frequência e Painéis Solares.',
